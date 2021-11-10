@@ -36,7 +36,7 @@ tutorial
 
 **Woensdag 10 november**
 
-
+Pie chart poging
 
 ***
 
