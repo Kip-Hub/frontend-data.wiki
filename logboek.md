@@ -33,7 +33,7 @@ Vervolgens heb ik mijn repository aangemaakt, een wiki opgezet en wat algemene e
 Vannochtend kregen we als theorie een korte introductie over D3, waar het voor dient, en hoe voorbeelden van de vele verschillende grafieken er uitzien.
 Als 1e opdracht kregen we een linkje naar de [documentatie](https://observablehq.com/collection/@d3/learn-d3) van Mike Bostock (de maker van D3), hier heb ik globaal doorheen gelezen, maar vond het vrij taai en lastig te begrijpen.
 
-Daarna kregen we de opdracht om een [Tutorial van Samuel Gratzl](https://www.sgratzl.com/d3tutorial/) voor een bar chart in D3 te doorlopen, en vervolgens de data die in de tutorial gebruikt wordt te vervangen door de data van de api waar we verder mee willen werken. De api die ik gebruik is [tvmaze API](https://api.tvmaze.com), en bevat allerlei data over tv-series, deze data gebruik ik om van een serie (in dit geval Breaking Bad) alle afleveringen en de rating van die afleveringen te tonen.
+Daarna kregen we de opdracht om een [tutorial van Samuel Gratzl](https://www.sgratzl.com/d3tutorial/) voor een bar chart in D3 te doorlopen, en vervolgens de data die in de tutorial gebruikt wordt te vervangen door de data van de api waar we verder mee willen werken. De api die ik gebruik is [tvmaze API](https://api.tvmaze.com), en bevat allerlei data over tv-series, deze data gebruik ik om van een serie (in dit geval Breaking Bad) alle afleveringen en de rating van die afleveringen te tonen.
 
 ```js
 function update(new_data) {
