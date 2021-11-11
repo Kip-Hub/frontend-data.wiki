@@ -13,4 +13,4 @@
 
 
 ## 📚 Theory
-* [What is D3](https://google.com)
+[What is D3](https://google.com)
