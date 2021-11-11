@@ -4,6 +4,7 @@
 [Feedback & peer-reviews](https://github.com/Kip-Hub/frontend-data/wiki/feedback)  
 [Rubric](https://github.com/Kip-Hub/frontend-data/wiki/rubric)  
 [Evaluation](https://github.com/Kip-Hub/frontend-data/wiki/evaluation)
+[Concept](https://github.com/Kip-Hub/frontend-data/wiki/concept)
 
 ## 📅 Logboek
 * [Week 1](https://github.com/Kip-Hub/frontend-data/wiki/Logboek#week-1)  
