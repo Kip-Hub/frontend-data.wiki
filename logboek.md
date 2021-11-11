@@ -71,7 +71,41 @@ function update(new_data) {
 
 **Woensdag 10 november**
 
-Pie chart poging
+Vandaag kregen we eerst een college van Vincent over het gebruik van scales in D3. Daarna ben ik gaan kijken wat voor andere soort graphs gemaakt kunnen worden, en of deze nuttig zijn voor het idee wat ik uit wil werken. Ik kwam al gauw uit op een pie/donut chart, en besloot een [tutorial](https://www.d3-graph-gallery.com/pie) te volgen. Echter was het probleem dat de tutorials vaak gebruik maken van statische data, en geen data van een API, met als gevolg dat ik de donut chart alleen werkend krijg met statische data. Daar moet ik dus nog mee aan de slag.
+
+```js
+let data;
+
+d3.json('https://api.tvmaze.com/shows/30202/episodes')
+    .then((json) => {
+        data = json;
+        update(data);
+    });
+
+function update(new_data) {
+    const color = d3.scaleOrdinal()
+        .range(["#98abc5", "#8a89a6", "#7b6888", "#6b486b"])
+
+    const pie = d3.pie()
+        .value(function(d) { return d[1] })
+    const data_ready = pie(Object.entries(new_data, (d) => d.rating.average));
+
+
+    svg
+        .selectAll('test')
+        .data(data_ready)
+        .join('path')
+        .attr('d', d3.arc()
+            .innerRadius(radius / 2)
+            .outerRadius(radius)
+        )
+        .attr('fill', (d) => { return (color(d.data[1])) })
+        .attr("stroke", "white")
+        .style("stroke-width", "2px")
+        .style("opacity", 1)
+
+}
+```
 
 ***
 
