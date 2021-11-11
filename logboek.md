@@ -30,7 +30,42 @@ Vervolgens heb ik mijn repository aangemaakt, een wiki opgezet en wat algemene e
 
 **Dinsdag 9 november**
 
-tutorial
+Vannochtend kregen we als theorie een korte introductie over D3, waar het voor dient, en hoe voorbeelden van de vele verschillende grafieken er uitzien.
+Als 1e opdracht kregen we een linkje naar de [documentatie](https://observablehq.com/collection/@d3/learn-d3) van Mike Bostock (de maker van D3), hier heb ik globaal doorheen gelezen, maar vond het vrij taai en lastig te begrijpen.
+
+Daarna kregen we de opdracht om een [Tutorial van Samuel Gratzl](https://www.sgratzl.com/d3tutorial/) voor een bar chart in D3 te doorlopen, en vervolgens de data die in de tutorial gebruikt wordt te vervangen door de data van de api waar we verder mee willen werken. De api die ik gebruik is [tvmaze API](https://api.tvmaze.com), en bevat allerlei data over tv-series, deze data gebruik ik om van een serie (in dit geval Breaking Bad) alle afleveringen en de rating van die afleveringen te tonen.
+
+```js
+function update(new_data) {
+    xscale.domain([0, d3.max(new_data, (d) => d.rating.average)]);
+    yscale.domain(new_data.map((d) => d.name));
+    g_xaxis.transition().call(xaxis);
+    g_yaxis.transition().call(yaxis);
+
+    const rect = g.selectAll('rect').data(new_data, (d) => d.name).join(
+
+        (enter) => {
+            const rect_enter = enter.append('rect').attr('x', 0);
+            rect_enter.append('title');
+            return rect_enter;
+        },
+
+        (update) => update,
+
+        (exit) => exit.remove()
+    );
+
+    rect.transition()
+        .attr('height', yscale.bandwidth())
+        .attr('width', (d) => xscale(d.rating.average))
+        .attr('y', (d) => yscale(d.name));
+
+    rect.select('title').text((d) => d.rating.average);
+}
+
+```
+
+
 
 ***
 
