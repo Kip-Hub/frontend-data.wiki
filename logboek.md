@@ -111,7 +111,32 @@ function update(new_data) {
 
 **Donderdag 11 november**
 
+Vannochtend hadden we een college van Robert over join(), het enter update en exit principe, en het gebruiken van transities om je visualisatie prettiger te maken om naar te kijken.
 
+Ik ben vervolgens gaan experimenteren met deze transities en het easen van de bars in de bar chart
+
+```js
+ rect
+        .attr('height', yscale.bandwidth())
+        .attr('y', (d) => yscale(d.name))
+        .transition()
+        .duration(400)
+        .ease(d3.easeBackOut.overshoot(1.7))
+        .delay((d, i) => {
+            return i * 10
+        })
+        .attr('width', d => xscale(d.rating.average))
+```
+
+Ook heb ik nog gebruik gemaakt van scales (om kleuren te genereren in dit geval) zoals Vincent die gisteren heeft besproken.
+
+```js
+const color = d3.scaleOrdinal()
+    .domain(["a", "b", "c", "d", "e"])
+    .range(d3.schemeDark2);
+
+.attr('fill', (d) => { return (color(d.name)) });
+```
 
 ***
 
