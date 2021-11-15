@@ -12,4 +12,4 @@
 
 ## 📚 Theory
 [What is D3](https://google.com)  
-[Enter update & exit](https://google.com)
+[Enter() update() & exit()](https://google.com)
