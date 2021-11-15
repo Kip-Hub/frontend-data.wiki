@@ -142,7 +142,65 @@ const color = d3.scaleOrdinal()
 
 **Vrijdag 12 november**
 
+We kregen vannochtend een college van Suwi die onder andere een demo gaf van hoe je een line chart maakt met D3, door dit voorbeeld realiseerde ik me dat de code die ik nu heb niet echt functional programming is aangezien ik niks echt in functies opsplits. Dus ben ik gaan proberen (met hulp van Suwi's voorbeeld) de code te gaan refactoren door mijn enkele functie update() op te splitsen in createChart() createAxis() createBars() etc.
 
+```js
+function createChart(data) {
+    const { g_xaxis, g_yaxis } = createAxis(data);
+    createBars(data, g_xaxis, g_yaxis, Tooltip);
+}
+
+function createAxis(data) {
+    const xscale = d3.scaleLinear().range([0, width]);
+    const yscale = d3.scaleBand().rangeRound([0, height]).paddingInner(0.15);
+
+    const xaxis = d3.axisTop().scale(xscale);
+    const x = g.append('g').attr('class', 'x axis');
+    const yaxis = d3.axisLeft().scale(yscale);
+    const y = g.append('g').attr('class', 'y axis');
+
+    xscale.domain([0, d3.max(data, (d) => d.rating.average)]);
+    yscale.domain(data.map((d) => d.name));
+    //render the axis
+    x.transition().call(xaxis);
+    y.transition().call(yaxis);
+
+    return { x, y, };
+
+}
+
+function createBars(data, x, y) {
+    const rect = g.selectAll('rect')
+        .data(data, (d) => d.name).join(
+            (enter) => {
+                const rect_enter = enter
+                    .append('rect')
+                    .attr('x', 0)
+                    .attr('fill', (d) => { return (color(d.name)) });
+                rect_enter.append('title');
+                return rect_enter;
+            },
+
+            (update) => update,
+
+            (exit) => exit.remove()
+        );
+    rect
+        .attr('height', yscale.bandwidth())
+        .attr('y', (d) => yscale(d.name))
+        .transition()
+        .duration(400)
+        .ease(d3.easeBackOut.overshoot(1.7))
+        .delay((d, i) => {
+            return i * 10
+        })
+        .attr('width', d => xscale(d.rating.average))
+
+    rect.select('title').text((d) => d.rating.average);
+}
+```
+
+Dit is echter nog niet helemaal gelukt want de bars worden nog niet getekend, ik denk dat er iets mis is met de axis omdat ik deze op een hele andere manier definieër als Suwi in zijn voorbeeld. Ik denk dat ik hem volgende week maar eens ga vragen of hij weet wat er fout is.
 
 ***
 
