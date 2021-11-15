@@ -10,8 +10,6 @@
 * [Week 1](https://github.com/Kip-Hub/frontend-data/wiki/Logboek#week-1)  
 * [Week 2](https://github.com/Kip-Hub/frontend-data/wiki/Logboek#week-2)
 
-## 📊 Data
-
-
 ## 📚 Theory
-[What is D3](https://google.com)
+[What is D3](https://google.com)  
+[Enter update & exit](https://google.com)
