@@ -272,8 +272,14 @@ d3.selectAll('#filter').on('change', (e) => {
     width = 800 - margin.left - margin.right;
     height = 400 - margin.top - margin.bottom;
     createChart(filtered_data)
-    cleanUpAxis();
 })
+```
+
+***
+
+**Dinsdag 16 november**
+```js
+cleanUpAxis();
 
 //Het verwijderen van de dubbele axis (niet erg netjes)
 const cleanUpAxis = () => {
@@ -283,12 +289,6 @@ const cleanUpAxis = () => {
     oldYAxis.remove();
 }
 ```
-
-***
-
-**Dinsdag 16 november**
-
-
 
 ***
 
