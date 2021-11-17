@@ -272,14 +272,8 @@ d3.selectAll('#filter').on('change', (e) => {
     width = 800 - margin.left - margin.right;
     height = 400 - margin.top - margin.bottom;
     createChart(filtered_data)
+    cleanUpAxis();
 })
-```
-
-***
-
-**Dinsdag 16 november**
-```js
-cleanUpAxis();
 
 //Het verwijderen van de dubbele axis (niet erg netjes)
 const cleanUpAxis = () => {
@@ -288,6 +282,49 @@ const cleanUpAxis = () => {
     oldXAxis.remove();
     oldYAxis.remove();
 }
+```
+
+***
+
+**Dinsdag 16 november**
+
+Vandaag ben ik aan de slag gegaan met het maken van een Tooltip element wat data kan laten zien van een bar wanneer er met de cursor over gehovered wordt. Ik heb hiervoor gebruik gemaakt van een van de voorbeelden die Suwi vorige week liet zien.
+
+```js
+function createTooltip() {
+    d3
+        .select("body")
+        .append("p")
+        .style("opacity", 0)
+        .attr("class", "tooltip")
+        .style("background-color", "rgb(231, 231, 231)")
+        .style("padding", "0.2em")
+        .style("position", "absolute");
+}
+
+rect
+        .on("mouseover", mouseOver)
+        .on("mousemove", mouseMove)
+        .on("mouseleave", mouseOut)
+
+function mouseOver() {
+    d3.select(".tooltip")
+        .style("opacity", 1)
+};
+
+function mouseOut() {
+    d3.select(".tooltip")
+        .style("opacity", 0)
+}
+
+function mouseMove(d, data) {
+    let x = d.clientX;
+    let y = d.clientY;
+    d3.select(".tooltip")
+        .text(data.rating.average)
+        .style("left", x + "px")
+        .style("top", y + "px")
+};
 ```
 
 ***
