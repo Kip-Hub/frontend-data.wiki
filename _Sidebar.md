@@ -2,7 +2,6 @@
 
 ## 🚧 Project
 [Concept](https://github.com/Kip-Hub/frontend-data/wiki/concept)  
-[Feedback & peer-reviews](https://github.com/Kip-Hub/frontend-data/wiki/feedback)  
 [Rubric](https://github.com/Kip-Hub/frontend-data/wiki/rubric)  
 [Evaluation](https://github.com/Kip-Hub/frontend-data/wiki/evaluation)
 
