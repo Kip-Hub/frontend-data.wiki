@@ -348,7 +348,9 @@ Morgen moet ik nog mijn documentatie afmaken, en code comments toevoegen.
 
 **Donderdag 18 november**
 
-
+Aangezien vandaag om 17:00 de deadline is voor het inleveren van mijn repo, heb ik vandaag veel tijd besteed aan het vullen van mijn wiki.
+Verder heb ik code comments toegevoegd om het makkelijker te maken voor anderen om mijn code te begrijpen.
+Aan de code zelf is weinig veranderd, dus vandaag geen code snippet :)
 
 ***
 
