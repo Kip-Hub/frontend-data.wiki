@@ -10,5 +10,5 @@
 * [Week 2](https://github.com/Kip-Hub/frontend-data/wiki/Logboek#week-2)
 
 ## 📚 Theory
-[What is D3](https://github.com/Kip-Hub/frontend-data/wiki/D3)  
-[Enter() update() & exit()](https://github.com/Kip-Hub/frontend-data/wiki/Enter()-update()-exit())
+[D3](https://github.com/Kip-Hub/frontend-data/wiki/D3)  
+[Svg](https://github.com/Kip-Hub/frontend-data/wiki/svg)
