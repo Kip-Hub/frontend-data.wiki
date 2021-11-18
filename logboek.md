@@ -331,7 +331,18 @@ function mouseMove(d, data) {
 
 **Woensdag 17 november**
 
+Ik ben vandaag aan de slag gegaan met het opzetten van mijn documentatie (README en wiki). Verder heb ik kleine aanpassingen gemaakt in de folder structuur van mijn repository, en het selecteren van de kleuren voor de bars met een scale.
 
+```js
+const color = d3.scaleOrdinal()
+        .domain(data.length.toString())
+        .range(["#ffffcc", "#a1dab4", "#41b6c4", "#2c7fb8", "#253494"]);
+
+.append('rect')
+                    .attr('fill', (d) => { return (color(d)) });
+``` 
+
+Morgen moet ik nog mijn documentatie afmaken, en code comments toevoegen. 
 
 ***
 
